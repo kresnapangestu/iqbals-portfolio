@@ -14,7 +14,7 @@ export const siteConfig = {
   resumeUrl:
     "https://drive.google.com/drive/folders/1NYDO4BkBAZ1-IMU47hyK9wnhmDt46mGF?usp=sharing",
   moreProjectsUrl:
-    "https://drive.google.com/file/d/13ARBqooRlTh4BOMDtfqeWcG0Pq_VL3tA/view?usp=sharing",
+    "https://drive.google.com/file/d/1Xyb8y__ihRdwKkIrwKK5RJ2KQItZqdBO/view?usp=sharing",
   spotifyUrl: "https://open.spotify.com/user/kresnaiqbal",
 } as const;
 
