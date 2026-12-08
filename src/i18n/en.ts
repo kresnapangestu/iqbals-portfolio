@@ -74,7 +74,7 @@ export const en = {
       rt(
         "An early interest in computers led me to study computer science at ",
         { emphasis: "Politeknik Negeri Bandung" },
-        ", where I fell into web development and stayed. Since then I’ve built software for a software house and for a large corporation. That journey eventually led me to earn a bachelor’s degree in Informatics Engineering from Unjani.",
+        ", where I fell into web development and stayed. Since then I’ve built software for a software house and for a large corporation. That journey eventually led me to earn a bachelor’s degree in Informatics Engineering from ",
         { emphasis: "Universitas Jenderal Achmad Yani (UNJANI)" },
         ".",
       ),
