@@ -180,6 +180,7 @@ export const en = {
           "Delivered 40+ telecom analytics dashboards serving 500+ daily users, with charts, tables, and maps built on Recharts and FusionCharts.",
           "Applied Atomic Design and a modular architecture, raising component reuse and cutting development time by roughly 30%.",
           "Kept legacy React reporting and analytics applications running with zero disruption throughout the modernization.",
+          "Designed and developed a fully customized, AI-powered chart workspace for internal teams called Artemis, featuring tailored visualization tools, custom AI model integration, and server-hosted model management.",
         ],
       },
       stara: {
