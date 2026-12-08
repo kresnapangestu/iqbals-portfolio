@@ -74,20 +74,20 @@ export const en = {
       rt(
         "An early interest in computers led me to study computer science at ",
         { emphasis: "Politeknik Negeri Bandung" },
-        ", where I fell into web development and stayed. Since then I’ve built software for a software house and for a large corporation, and I’m now continuing that path toward a bachelor’s degree in Informatics Engineering at ",
+        ", where I fell into web development and stayed. Since then I’ve built software for a software house and for a large corporation. That journey eventually led me to earn a bachelor’s degree in Informatics Engineering from Unjani.",
         { emphasis: "Universitas Jenderal Achmad Yani (UNJANI)" },
         ".",
       ),
       rt(
-        "My focus now is front-end work at ",
+        "I currently work as a developer at ",
         { emphasis: "Huawei Tech Investment" },
-        ": operational dashboards that network teams open every day and have to trust.",
+        ", focusing on building web-based solutions. operational dashboards that network teams open every day and have to trust.",
       ),
       rt(
         "Outside front-end work I’m exploring networking, CI/CD pipelines, and homelab infrastructure. This site is one of those experiments: it runs on a server I built from a repurposed 2013 laptop, deployed from my own Git runner.",
       ),
       rt(
-        "Away from the keyboard I’m usually at a local coffee shop, gaming with friends, playing tennis with my club or my friends, or working through a playlist on ",
+        "Away from the keyboard I’m usually at a local coffee shop, aquascaping, playing tennis with my club or my friends, or working through a playlist on ",
         { link: "Spotify", href: siteConfig.spotifyUrl },
         ".",
       ),
