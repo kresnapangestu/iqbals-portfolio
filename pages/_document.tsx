@@ -4,17 +4,10 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        {/* The two weights on the critical path; the rest load on demand. */}
+        {/* One variable file covers every weight. */}
         <link
           rel="preload"
-          href="/fonts/DMSans-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/DMSans-SemiBold.woff2"
+          href="/fonts/FunnelDisplay-Variable.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

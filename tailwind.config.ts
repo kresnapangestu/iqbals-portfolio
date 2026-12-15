@@ -42,7 +42,7 @@ const config: Config = {
       },
 
       fontFamily: {
-        sans: ["DMSans", "system-ui", "sans-serif"],
+        sans: ['"Funnel Display"', "system-ui", "sans-serif"],
       },
 
       // Fluid scale. Every step interpolates between its 320px and 1440px value,
