@@ -117,8 +117,6 @@ export function Navbar({ activeSection }: NavbarProps) {
             </a>
           </nav>
 
-          {/* Hairline separator, desktop only: at `md` the switcher would
-              otherwise read as a fourth nav item rather than a setting. */}
           <span aria-hidden className="hidden h-5 w-px bg-white/15 md:block" />
 
           <LanguageSwitcher />

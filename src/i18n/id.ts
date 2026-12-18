@@ -61,19 +61,22 @@ export const id: Dictionary = {
     heading: "Tentang",
     paragraphs: [
       rt(
-        "Ketertarikan pada komputer sejak kecil membawa saya menempuh studi ilmu komputer di ",
+        "Awalnya seperti cerita kebanyakan: seorang anak, sebuah komputer, dan terlalu banyak momen “tombol ini fungsinya apa, ya?”. Rasa penasaran itu membawa saya ke ",
         { emphasis: "Politeknik Negeri Bandung" },
-        ", tempat saya berkenalan dengan pengembangan web dan menekuninya sejak itu. Setelahnya saya membangun perangkat lunak untuk sebuah software house dan untuk sebuah korporasi besar, dan kini saya melanjutkan jenjang itu ke gelar sarjana Teknik Informatika di ",
+        " untuk belajar teknik informatika. Di sana saya nyasar ke dunia pengembangan web, ternyata suka, dan tidak pernah benar-benar pergi. 🚀",
+      ),
+      rt(
+        "Sejak itu saya merilis perangkat lunak untuk sebuah software house dan sebuah korporasi besar, dan di sela perjalanan itu saya meraih gelar sarjana Teknik Informatika dari ",
         { emphasis: "Universitas Jenderal Achmad Yani (UNJANI)" },
         ".",
       ),
       rt(
-        "Fokus saya sekarang adalah pekerjaan front-end di ",
+        "Sekarang saya bekerja sebagai developer di ",
         { emphasis: "Huawei Tech Investment" },
-        ": dashboard operasional yang dibuka tim jaringan setiap hari dan harus bisa mereka percaya.",
+        ", membangun tools berbasis web. Kebanyakan berupa dashboard operasional yang dibuka tim jaringan setiap pagi dan harus bisa mereka percaya.",
       ),
       rt(
-        "Di luar pekerjaan front-end, saya sedang mendalami jaringan, pipeline CI/CD, dan infrastruktur homelab. Situs ini salah satu hasil eksperimen itu: berjalan di server yang saya rakit dari laptop 2013 bekas, dan dideploy lewat Git runner milik saya sendiri.",
+        "Di luar front-end, saya suka mengulik jaringan, pipeline CI/CD, dan perangkat homelab. Situs ini salah satu eksperimen itu: berjalan di server yang saya rakit dari laptop Asus 2013 yang menolak pensiun, dan dideploy lewat Git runner milik saya sendiri. Kalau kamu membaca ini, berarti si kakek masih kuat. 👴💪",
       ),
       rt(
         "Saat jauh dari keyboard, biasanya saya ada di kedai kopi, bermain gim bersama teman, bermain tenis bersama klub atau teman-teman saya, atau menyimak playlist di ",

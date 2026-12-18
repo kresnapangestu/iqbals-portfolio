@@ -72,19 +72,22 @@ export const en = {
     heading: "About",
     paragraphs: [
       rt(
-        "An early interest in computers led me to study computer science at ",
+        "It started the way these things usually do: a kid, a computer, and way too many “what does this button do?” moments. That curiosity took me to ",
         { emphasis: "Politeknik Negeri Bandung" },
-        ", where I fell into web development and stayed. Since then I’ve built software for a software house and for a large corporation. That journey eventually led me to earn a bachelor’s degree in Informatics Engineering from ",
+        " to study informatics engineering. There I wandered into web development, liked it, and never really left. 🚀",
+      ),
+      rt(
+        "Since then I’ve shipped software for a software house and for a big corporation, and somewhere along the way I picked up a bachelor’s degree in Informatics Engineering from ",
         { emphasis: "Universitas Jenderal Achmad Yani (UNJANI)" },
         ".",
       ),
       rt(
-        "I currently work as a developer at ",
+        "These days I’m a developer at ",
         { emphasis: "Huawei Tech Investment" },
-        ", focusing on building web-based solutions. operational dashboards that network teams open every day and have to trust.",
+        ", building web-based tools. Mostly that means operational dashboards that network teams open every single morning and need to trust.",
       ),
       rt(
-        "Outside front-end work I’m exploring networking, CI/CD pipelines, and homelab infrastructure. This site is one of those experiments: it runs on a server I built from a repurposed 2013 laptop, deployed from my own Git runner.",
+        "Away from the front end, I tinker with networking, CI/CD pipelines, and homelab gear. This site is one of those experiments: it runs on a server I built from a 2013 Asus laptop that refused to retire, and it ships from my own Git runner. If you’re reading this, grandpa’s still going strong. 👴💪",
       ),
       rt(
         "Away from the keyboard I’m usually at a local coffee shop, aquascaping, playing tennis with my club or my friends, or working through a playlist on ",
