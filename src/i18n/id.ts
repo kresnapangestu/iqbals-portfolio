@@ -48,11 +48,12 @@ export const id: Dictionary = {
     greeting: "Halo",
     introSuffix: ", nama saya",
     roleLine: "Front-end Developer yang berbasis di Bandung & Jakarta.",
-    bio: rt(
-      "Saya membangun dashboard operasional dan memodernisasi front-end lawas di ",
-      { emphasis: "Huawei Tech Investment" },
-      ". Selama empat tahun, pekerjaan itu mencakup lebih dari 40 dashboard analitik telekomunikasi yang dipakai lebih dari 500 orang setiap hari. Sebagian besar yang saya bangun juga saya rancang sendiri, dan antarmukanya tetap terbaca ketika datanya berantakan.",
-    ),
+    bio: (years: number) =>
+      rt(
+        "Saya membangun dashboard operasional dan memodernisasi front-end lawas di ",
+        { emphasis: "Huawei Tech Investment" },
+        `. Selama lebih dari ${years} tahun, pekerjaan itu mencakup lebih dari 40 dashboard analitik telekomunikasi yang dipakai lebih dari 500 orang setiap hari. Sebagian besar yang saya bangun juga saya rancang sendiri, dan antarmukanya tetap terbaca ketika datanya berantakan.`,
+      ),
     ctaWork: "Lihat karya pilihan",
     ctaResume: "Lihat CV",
   },

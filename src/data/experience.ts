@@ -69,3 +69,6 @@ export type ExperienceEntry = Experience & { readonly id: ExperienceId };
  * `id` keeps its literal type — that is what lets a copy lookup be checked.
  */
 export const experienceData: readonly ExperienceEntry[] = entries;
+
+/** Start of the Huawei role, which the hero bio counts its years from. */
+export const huaweiStartedAt = entries[0].startedAt;

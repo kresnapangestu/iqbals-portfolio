@@ -59,11 +59,12 @@ export const en = {
     greeting: "Hello",
     introSuffix: ", my name is",
     roleLine: "Front-end Developer based in Bandung & Jakarta.",
-    bio: rt(
-      "I build operational dashboards and modernise legacy front-ends at ",
-      { emphasis: "Huawei Tech Investment" },
-      ". Over four years that work has covered more than 40 telecom analytics dashboards used by over 500 people a day. I design much of what I build, and the interfaces stay readable when the data gets messy.",
-    ),
+    bio: (years: number) =>
+      rt(
+        "I build operational dashboards and modernise legacy front-ends at ",
+        { emphasis: "Huawei Tech Investment" },
+        `. Over ${years} years that work has covered more than 40 telecom analytics dashboards used by over 500 people a day. I design much of what I build, and the interfaces stay readable when the data gets messy.`,
+      ),
     ctaWork: "View selected work",
     ctaResume: "View resume",
   },

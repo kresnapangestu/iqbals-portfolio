@@ -1,11 +1,13 @@
 import { useEffect, useState, type CSSProperties } from "react";
 
 import { RichText } from "@/components/ui/RichText";
+import { huaweiStartedAt } from "@/data/experience";
 import { heroGreetings, siteConfig } from "@/data/site";
 import { INTRO_HOLD_MS } from "@/hooks/useIntroOverlay";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useReveal } from "@/hooks/useReveal";
 import { useTranslation } from "@/i18n/LocaleProvider";
+import { yearsSince } from "@/lib/duration";
 
 const GREETING_INTERVAL_MS = 3200;
 
@@ -88,7 +90,7 @@ export function Hero() {
         style={step(3)}
         className="mt-8 max-w-prose text-fluid-base text-ink-muted"
       >
-        <RichText parts={t.hero.bio} />
+        <RichText parts={t.hero.bio(yearsSince(huaweiStartedAt))} />
       </p>
 
       <div

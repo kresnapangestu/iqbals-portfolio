@@ -16,6 +16,15 @@ export function toMonthIndex(month: MonthKey): number {
   return year * 12 + (monthOfYear - 1);
 }
 
+/** Whole years from `startedAt` to the current month, e.g. "2021-10" → 5 in Dec 2026. */
+export function yearsSince(
+  startedAt: MonthKey,
+  now: Date = new Date(),
+): number {
+  const current = now.getFullYear() * 12 + now.getMonth();
+  return Math.max(0, Math.floor((current - toMonthIndex(startedAt)) / 12));
+}
+
 /**
  * Elapsed time between two months, as "2 years 3 months" / "2 tahun 3 bulan".
  *
