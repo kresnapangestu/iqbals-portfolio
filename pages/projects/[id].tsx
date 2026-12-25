@@ -10,9 +10,11 @@ import { useState } from "react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ArrowDisc } from "@/components/ui/ArrowDisc";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { LocaleFade } from "@/components/ui/LocaleFade";
+import { SkipLink } from "@/components/ui/SkipLink";
 import { TagList } from "@/components/ui/Tag";
 import {
   findProject,
@@ -24,16 +26,21 @@ import { siteConfig } from "@/data/site";
 import { useReveal } from "@/hooks/useReveal";
 import { projectCopy } from "@/i18n";
 import { useTranslation } from "@/i18n/LocaleProvider";
-import { buildProjectSchema } from "@/lib/schema";
 import { cn } from "@/lib/cn";
+import { buildProjectSchema } from "@/lib/schema";
 import { isSafeExternalUrl } from "@/lib/url";
 import { projectImageTransition } from "@/lib/viewTransition";
 
+type ProjectLink = Pick<ProjectEntry, "id" | "name">;
+
 interface ProjectPageProps {
   readonly project: ProjectEntry;
-  readonly previous: Pick<ProjectEntry, "id" | "name"> | null;
-  readonly next: Pick<ProjectEntry, "id" | "name"> | null;
+  readonly previous: ProjectLink | null;
+  readonly next: ProjectLink | null;
 }
+
+const crumbClass =
+  "flex min-h-[2.75rem] items-center text-ink transition-opacity duration-150 hover:opacity-[0.65]";
 
 export const getStaticPaths: GetStaticPaths = () => ({
   paths: projectItems.map((project) => ({ params: { id: project.id } })),
@@ -60,7 +67,6 @@ export const getStaticProps: GetStaticProps<ProjectPageProps> = ({
   };
 };
 
-/** Collapsible detail block. Native `<details>` — open by default, no JS. */
 function DetailSection({
   title,
   body,
@@ -71,25 +77,43 @@ function DetailSection({
   readonly defaultOpen?: boolean;
 }) {
   return (
-    <details open={defaultOpen} className="group border-b border-line">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-fluid-lg font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+    <details open={defaultOpen} className="group/detail border-b border-line">
+      <summary className="group flex min-h-[4.25rem] cursor-pointer list-none items-center justify-between gap-4 text-title font-semibold [&::-webkit-details-marker]:hidden">
         {title}
-        <svg
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          aria-hidden
-          className="shrink-0 text-ink-subtle transition-transform duration-200 ease-smooth group-open:-rotate-180 motion-reduce:transition-none"
-        >
-          <path d="M6 9.5l6 6 6-6" />
-        </svg>
+        <ArrowDisc
+          direction="up"
+          className="rotate-180 group-open/detail:rotate-0"
+        />
       </summary>
-      <p className="max-w-prose pb-6 text-fluid-base text-ink-muted">{body}</p>
+      <p className="max-w-prose pb-7 pt-1 text-prose text-ink-soft">{body}</p>
     </details>
+  );
+}
+
+function PagerLink({
+  project,
+  label,
+  className,
+}: {
+  readonly project: ProjectLink;
+  readonly label: string;
+  readonly className?: string;
+}) {
+  return (
+    <div data-reveal-step>
+      <Link
+        href={`/projects/${project.id}`}
+        className={cn(
+          "pressable block rounded-frame bg-panel px-7 py-6 text-title font-semibold leading-[1.6] shadow-tile",
+          className,
+        )}
+      >
+        <span className="block text-small font-normal tracking-normal text-ink-muted">
+          {label}
+        </span>
+        {project.name}
+      </Link>
+    </div>
   );
 }
 
@@ -100,11 +124,12 @@ export default function ProjectDetailPage({
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   const t = useTranslation();
   const copy = projectCopy(t, project.id);
-  const detailsRef = useReveal<HTMLDivElement>();
+  const revealRef = useReveal<HTMLElement>();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const images = [project.imageSrc, ...(project.gallery ?? [])];
-  const lightboxImages = images.map((src, index) => ({
+  const rows = [[project.image], ...(project.gallery ?? [])];
+  const images = rows.flat();
+  const lightboxImages = images.map(({ src }, index) => ({
     src,
     alt: t.projectDetail.screenshotAlt(project.name, index + 1),
   }));
@@ -114,7 +139,7 @@ export default function ProjectDetailPage({
   // The full name rides on every page so the whole site reinforces one query.
   const pageTitle = `${project.name} | ${siteConfig.name}`;
   const pageUrl = `${siteConfig.url}/projects/${project.id}`;
-  const ogImage = `${siteConfig.url}${project.imageSrc}`;
+  const ogImage = `${siteConfig.url}${project.image.src}`;
 
   return (
     <>
@@ -145,244 +170,169 @@ export default function ProjectDetailPage({
         />
       </Head>
 
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-pill focus:bg-ink focus:px-5 focus:py-3 focus:text-fluid-sm focus:text-white"
-      >
-        {t.a11y.skipToContent}
-      </a>
+      <SkipLink />
 
-      <Navbar activeSection="projects" />
+      <Navbar activeSection={undefined} />
 
       <LocaleFade>
-        <main id="main" className="pt-24 sm:pt-28">
-          <div className="mx-auto max-w-content px-gutter">
-            <nav
-              aria-label={t.projectDetail.breadcrumbLabel}
-              // `gap-y-3` rather than `gap-y-1`: the links below carry vertical
-              // padding for a usable touch target, so wrapped rows need the room.
-              className="flex flex-wrap items-center gap-x-2 gap-y-3 py-6 text-fluid-xs text-ink-muted"
-            >
-              <Link
-                href="/#projects"
-                className="rounded-sm py-1.5 -my-1.5 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2"
-              >
-                {t.projectDetail.home}
-              </Link>
-              <span aria-hidden>/</span>
-              <Link
-                href="/#projects"
-                className="rounded-sm py-1.5 -my-1.5 underline-offset-4 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2"
-              >
-                {t.projectDetail.projects}
-              </Link>
-              <span aria-hidden>/</span>
-              <span aria-current="page" className="text-ink">
-                {project.name}
-              </span>
-            </nav>
-          </div>
+        <main
+          id="main"
+          ref={revealRef}
+          className="wrap pb-[6.5rem] pt-12"
+        >
+          <nav
+            aria-label={t.projectDetail.breadcrumbLabel}
+            className="mb-7 flex flex-wrap items-center gap-x-3 text-small text-ink-muted"
+          >
+            <Link href="/" className={crumbClass}>
+              {t.projectDetail.home}
+            </Link>
+            <span aria-hidden>/</span>
+            <Link href="/#projects" className={crumbClass}>
+              {t.projectDetail.projects}
+            </Link>
+            <span aria-hidden>/</span>
+            <span aria-current="page" className="font-semibold text-ink">
+              {project.name}
+            </span>
+          </nav>
 
-          <div className="mx-auto grid max-w-content gap-x-14 gap-y-12 px-gutter pb-20 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
-            {/* Info rail — sticky on desktop, inline above the fold on mobile.
-                The height cap matters on short landscape viewports: without it a
-                pinned rail taller than the viewport puts its own buttons below
-                the fold with no way to scroll to them. */}
-            <aside className="lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+          <div className="grid grid-cols-1 items-start gap-x-14 gap-y-12 md:grid-cols-[minmax(0,1fr)_minmax(0,372px)]">
+            <div>
+              <div className="grid gap-4">
+                {rows.map((row, rowIndex) => (
+                  <div
+                    key={row[0]?.src}
+                    data-reveal-step
+                    style={{
+                      gridTemplateColumns: row
+                        .map(({ width, height }) => `minmax(0, ${width / height}fr)`)
+                        .join(" "),
+                    }}
+                    className="grid gap-4"
+                  >
+                    {row.map((image) => {
+                      const index = images.indexOf(image);
+                      return (
+                        <button
+                          key={image.src}
+                          type="button"
+                          onClick={() => setLightboxIndex(index)}
+                          style={{
+                            aspectRatio: `${image.width} / ${image.height}`,
+                            ...(index === 0 && projectImageTransition(project.id)),
+                          }}
+                          className="relative cursor-zoom-in overflow-hidden rounded-frame"
+                        >
+                          <ImageWithFallback
+                            src={image.src}
+                            alt={t.projectDetail.screenshotAlt(
+                              project.name,
+                              index + 1,
+                            )}
+                            sizes={
+                              row.length > 1
+                                ? "(min-width: 861px) 440px, 60vw"
+                                : "(min-width: 861px) 692px, 100vw"
+                            }
+                            priority={rowIndex === 0}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-12 border-t border-line">
+                {copy.problem && (
+                  <DetailSection
+                    title={t.projectDetail.problem}
+                    body={copy.problem}
+                    defaultOpen
+                  />
+                )}
+                <DetailSection
+                  title={t.projectDetail.contribution}
+                  body={copy.contribution}
+                  defaultOpen={!copy.problem}
+                />
+                {copy.outcome && (
+                  <DetailSection
+                    title={t.projectDetail.outcome}
+                    body={copy.outcome}
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* The height cap keeps the buttons reachable on short viewports. */}
+            <aside className="rounded-panel bg-panel p-8 shadow-raised max-[380px]:p-6 md:sticky md:top-[6.25rem] md:max-h-[calc(100vh-7.5rem)] md:overflow-y-auto">
               {attribution && (
-                <p className="text-fluid-xs uppercase tracking-widest text-ink-subtle">
-                  {attribution}
-                </p>
+                <p className="text-small text-ink-muted">{attribution}</p>
               )}
 
-              <h1 className="mt-3 text-fluid-2xl font-semibold tracking-tight text-ink">
+              <h1 className="mt-2 text-balance text-project font-medium max-[380px]:text-[2rem]">
                 {project.name}
               </h1>
 
               {copy.year && (
-                <p className="mt-2 text-fluid-sm text-ink-muted">{copy.year}</p>
+                <p className="mt-3 text-small text-ink-muted">{copy.year}</p>
               )}
 
-              <p className="mt-5 text-fluid-base text-ink-muted">
-                {copy.summary}
-              </p>
+              <p className="mt-[1.375rem] text-ink-soft">{copy.summary}</p>
 
-              <div className="mt-8 border-t border-line pt-6">
-                <h2 className="mb-3 text-fluid-xs uppercase tracking-widest text-ink-subtle">
-                  {t.projectDetail.builtWith}
-                </h2>
-                <TagList
-                  items={project.technologies}
-                  label={t.projects.technologiesIn(project.name)}
-                />
-              </div>
+              <h2 className="mb-3 mt-7 border-t border-line-soft pt-[1.375rem] text-small font-semibold">
+                {t.projectDetail.builtWith}
+              </h2>
+              <TagList
+                items={project.technologies}
+                label={t.projects.technologiesIn(project.name)}
+              />
 
-              <div className="mt-8">
-                {hasLiveUrl ? (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex w-full items-center justify-center gap-2 rounded-pill bg-ink px-6 py-3.5 text-fluid-sm font-medium text-white transition-[background-color,transform] duration-200 ease-smooth hover:bg-ink-muted active:translate-y-px motion-reduce:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2"
-                  >
-                    {t.projectDetail.visitLiveSite}
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="16"
-                      height="16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden
-                      className="transition-transform duration-200 ease-smooth group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                    >
-                      <path d="M7 17L17 7" />
-                      <path d="M9 7h8v8" />
-                    </svg>
-                    <span className="sr-only">{t.a11y.opensInNewTab}</span>
-                  </a>
-                ) : (
-                  <p className="rounded-pill border border-dashed border-line px-6 py-3.5 text-center text-fluid-sm text-ink-subtle">
-                    {t.projectDetail.notPubliclyAvailable}
-                  </p>
-                )}
-
-                <Link
-                  href="/#projects"
-                  className="mt-3 flex w-full items-center justify-center rounded-pill border border-line px-6 py-3.5 text-fluid-sm font-medium text-ink transition-[border-color,transform] duration-200 ease-smooth hover:border-ink active:translate-y-px motion-reduce:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2"
+              {hasLiveUrl ? (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="key key-on pressable mt-8 w-full"
                 >
-                  {t.projectDetail.allProjects}
-                </Link>
-              </div>
-            </aside>
-            {/* Gallery — one full-bleed tile, or a grid once more exist.
-                Second in DOM so the project name leads on a narrow screen; the
-                explicit grid placement keeps it on the left at `lg`. */}
-            <div className="lg:col-start-1 lg:row-start-1">
-              {/* Full-width rows by default; a `gallery` image marked "half"
-                  in `galleryLayout` pairs two-up at `sm` and above (still
-                  full width below that — single column, so span is moot). */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {images.map((src, index) => {
-                  const isHalf =
-                    index > 0 &&
-                    project.galleryLayout?.[index - 1] === "half";
-                  return (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => setLightboxIndex(index)}
-                      // The lead image is the other half of the card's named
-                      // pair: it is what the thumbnail becomes on arrival.
-                      style={
-                        index === 0
-                          ? projectImageTransition(project.id)
-                          : undefined
-                      }
-                      className={cn(
-                        "group relative aspect-[16/10] overflow-hidden rounded-card bg-surface-raised p-4 text-left transition-[box-shadow] duration-200 ease-smooth hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 sm:p-6",
-                        !isHalf && "sm:col-span-2",
-                      )}
-                    >
-                      <ImageWithFallback
-                        src={src}
-                        alt={t.projectDetail.screenshotAlt(
-                          project.name,
-                          index + 1,
-                        )}
-                        sizes="(min-width: 1024px) 55vw, 100vw"
-                        priority={index === 0}
-                        fit="contain"
-                      />
-                      <span className="absolute inset-0 flex items-center justify-center bg-ink/0 transition-colors duration-200 ease-smooth group-hover:bg-ink/10 group-focus-visible:bg-ink/10">
-                        <span className="grid h-11 w-11 place-items-center rounded-full bg-white/90 opacity-0 shadow-lift transition-opacity duration-200 ease-smooth group-hover:opacity-100 group-focus-visible:opacity-100">
-                          <svg
-                            viewBox="0 0 24 24"
-                            width="18"
-                            height="18"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.75"
-                            strokeLinecap="round"
-                            aria-hidden
-                            className="text-ink"
-                          >
-                            <circle cx="11" cy="11" r="6.5" />
-                            <path d="M20 20l-4-4" />
-                            <path d="M11 8.5v5M8.5 11h5" />
-                          </svg>
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                  {t.projectDetail.visitLiveSite}
+                  <span className="sr-only">{t.a11y.opensInNewTab}</span>
+                </a>
+              ) : (
+                <p className="mt-8 flex min-h-[3.25rem] items-center justify-center rounded-pill bg-[#DDDBD4] px-6 text-center text-small text-ink-muted shadow-recess">
+                  {t.projectDetail.notPubliclyAvailable}
+                </p>
+              )}
 
-              <div ref={detailsRef} className="mt-14">
-                <h2 className="sr-only">{t.projectDetail.detailHeading}</h2>
-                <div className="border-t border-line">
-                  {copy.problem && (
-                    <DetailSection
-                      title={t.projectDetail.problem}
-                      body={copy.problem}
-                      defaultOpen
-                    />
-                  )}
-                  <DetailSection
-                    title={t.projectDetail.contribution}
-                    body={copy.contribution}
-                    defaultOpen={!copy.problem}
-                  />
-                  {copy.outcome && (
-                    <DetailSection
-                      title={t.projectDetail.outcome}
-                      body={copy.outcome}
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
+              <Link
+                href="/#projects"
+                className={cn("key pressable mt-3 w-full", !hasLiveUrl && "key-on")}
+              >
+                {t.projectDetail.allProjects}
+              </Link>
+            </aside>
           </div>
 
           {(previous || next) && (
             <nav
               aria-label={t.projectDetail.moreProjects}
-              className="border-t border-line bg-surface-raised px-gutter py-12"
+              className="mt-[5.5rem] grid gap-4 md:grid-cols-2"
             >
-              <ul className="mx-auto grid max-w-content gap-3 sm:grid-cols-2">
-                {previous && (
-                  <li>
-                    <Link
-                      href={`/projects/${previous.id}`}
-                      className="group flex h-full flex-col gap-1 rounded-card border border-line bg-surface p-6 transition-[border-color,box-shadow,transform] duration-200 ease-smooth hover:-translate-y-1 hover:border-ink hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 motion-reduce:hover:translate-y-0"
-                    >
-                      <span className="text-fluid-xs uppercase tracking-widest text-ink-subtle">
-                        {t.projectDetail.previous}
-                      </span>
-                      <span className="text-fluid-lg font-medium tracking-tight text-ink">
-                        {previous.name}
-                      </span>
-                    </Link>
-                  </li>
-                )}
-                {next && (
-                  <li>
-                    <Link
-                      href={`/projects/${next.id}`}
-                      className="group flex h-full flex-col gap-1 rounded-card border border-line bg-surface p-6 transition-[border-color,box-shadow,transform] duration-200 ease-smooth hover:-translate-y-1 hover:border-ink hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 motion-reduce:hover:translate-y-0 sm:items-end sm:text-right"
-                    >
-                      <span className="text-fluid-xs uppercase tracking-widest text-ink-subtle">
-                        {t.projectDetail.next}
-                      </span>
-                      <span className="text-fluid-lg font-medium tracking-tight text-ink">
-                        {next.name}
-                      </span>
-                    </Link>
-                  </li>
-                )}
-              </ul>
+              {previous && (
+                <PagerLink
+                  project={previous}
+                  label={t.projectDetail.previous}
+                />
+              )}
+              {next && (
+                <PagerLink
+                  project={next}
+                  label={t.projectDetail.next}
+                  className="text-right"
+                />
+              )}
             </nav>
           )}
         </main>

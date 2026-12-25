@@ -1,52 +1,51 @@
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { siteConfig, socialLinks } from "@/data/site";
+import { useReveal } from "@/hooks/useReveal";
 import { useTranslation } from "@/i18n/LocaleProvider";
 
 export function Footer() {
   const t = useTranslation();
+  const revealRef = useReveal<HTMLElement>();
 
   return (
-    // No top padding: the preceding section already ends on the section rhythm.
-    <footer className="bg-surface px-gutter pb-12 pt-16">
-      <div className="mx-auto max-w-content">
-        <div className="rounded-card bg-surface-inverse px-gutter py-12 text-center sm:py-16">
-          <p className="text-fluid-lg font-medium text-white">
-            {t.footer.prompt}
-          </p>
+    <footer ref={revealRef} className="wrap pb-9">
+      <div
+        data-reveal-step
+        className="flex flex-wrap items-end justify-between gap-11 rounded-slab bg-slab px-6 py-9 text-paper md:p-14"
+      >
+        <div className="min-w-0 flex-[1_1_300px] max-lg:basis-full">
+          <p className="text-note">{t.footer.prompt}</p>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="mt-4 inline-block break-all rounded-sm text-fluid-xl font-semibold tracking-tight text-white underline-offset-8 transition-colors duration-200 ease-smooth hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-inverse"
+            className="underline-draw mt-3 inline-block text-mail font-medium text-orange max-[389px]:text-[4.3vw] [overflow-wrap:anywhere] focus-visible:outline-orange"
           >
             {siteConfig.email}
           </a>
-          <p className="mx-auto mt-4 max-w-md text-fluid-sm text-white/60">
+          <p className="mt-[1.125rem] max-w-[46ch] text-paper-muted">
             {t.footer.note}
           </p>
-
-          <ul
-            aria-label={t.a11y.socialProfiles}
-            className="mt-8 flex justify-center gap-6 rail:hidden"
-          >
-            {socialLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="grid h-11 w-11 place-items-center rounded-pill text-white/80 transition-colors duration-200 ease-smooth hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <span className="sr-only">{link.label}</span>
-                  <SocialIcon icon={link.icon} className="h-5 w-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <p className="mt-8 text-center text-fluid-xs text-ink-muted">
-          {t.footer.credit(siteConfig.name)}
-        </p>
+        <ul aria-label={t.a11y.socialProfiles} className="flex gap-3.5">
+          {socialLinks.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-key pressable flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-full focus-visible:outline-orange"
+              >
+                <span className="sr-only">{link.label}</span>
+                <SocialIcon icon={link.icon} className="h-[1.375rem] w-[1.375rem]" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <p className="mt-7 text-credit text-ink-muted">
+        {t.footer.credit(siteConfig.name)}
+      </p>
     </footer>
   );
 }

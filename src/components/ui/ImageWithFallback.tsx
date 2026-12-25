@@ -10,20 +10,14 @@ interface ImageWithFallbackProps {
   readonly sizes: string;
   readonly priority?: boolean;
   readonly className?: string;
-  /**
-   * `cover` fills the frame and crops — right for decorative thumbnails.
-   * `contain` shows the whole image — right for UI screenshots, where a crop
-   * removes the very thing being shown.
-   */
   readonly fit?: "cover" | "contain";
 }
 
 /**
  * Fills its positioned parent, falling back to a label if the file is missing.
  *
- * The parent's background shows through until the image paints, which is why
- * opacity is never gated on an `onLoad` handler: that event fires before
- * hydration for cached images, leaving them permanently invisible.
+ * Loading only tints the background: gating opacity on `onLoad` would leave the
+ * image invisible whenever the event fires before hydration.
  */
 export function ImageWithFallback({
   src,
@@ -34,13 +28,15 @@ export function ImageWithFallback({
   fit = "cover",
 }: ImageWithFallbackProps) {
   const t = useTranslation();
-  const [hasFailed, setHasFailed] = useState(false);
+  const [status, setStatus] = useState<"loading" | "loaded" | "failed">(
+    "loading",
+  );
 
-  if (hasFailed) {
+  if (status === "failed") {
     return (
-      <p className="absolute inset-0 grid place-items-center px-4 text-center text-fluid-xs text-ink-subtle">
+      <span className="absolute inset-0 grid place-items-center bg-well px-4 text-center text-chip text-ink">
         {t.media.previewUnavailable}
-      </p>
+      </span>
     );
   }
 
@@ -51,9 +47,13 @@ export function ImageWithFallback({
       fill
       sizes={sizes}
       priority={priority}
-      loading={priority ? undefined : "lazy"}
-      onError={() => setHasFailed(true)}
-      className={cn(fit === "contain" ? "object-contain" : "object-cover", className)}
+      onLoad={() => setStatus("loaded")}
+      onError={() => setStatus("failed")}
+      className={cn(
+        fit === "contain" ? "object-contain" : "object-cover",
+        fit === "cover" && status === "loading" && "animate-wait bg-well",
+        className,
+      )}
     />
   );
 }

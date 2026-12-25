@@ -77,12 +77,12 @@ export function ImageLightbox({
       aria-label={image.alt}
       tabIndex={-1}
       onClick={onClose}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/95 p-4 animate-fade-in sm:p-8"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/95 p-4 animate-appear sm:p-8"
     >
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-4 z-10 rounded-full p-2.5 text-white/80 transition-colors duration-200 ease-smooth hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute right-4 top-4 z-10 rounded-full p-2.5 text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white"
       >
         <svg
           viewBox="0 0 24 24"
@@ -107,7 +107,7 @@ export function ImageLightbox({
               event.stopPropagation();
               goPrevious();
             }}
-            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 text-white/80 transition-colors duration-200 ease-smooth hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-4"
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white sm:left-4"
           >
             <svg
               viewBox="0 0 24 24"
@@ -130,7 +130,7 @@ export function ImageLightbox({
               event.stopPropagation();
               goNext();
             }}
-            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 text-white/80 transition-colors duration-200 ease-smooth hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-4"
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white sm:right-4"
           >
             <svg
               viewBox="0 0 24 24"
@@ -188,7 +188,7 @@ export function ImageLightbox({
       </div>
 
       {canPage && (
-        <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-fluid-xs text-white/70">
+        <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-chip text-white/70">
           {t.lightbox.counter(index + 1, images.length)}
         </p>
       )}

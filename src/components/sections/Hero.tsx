@@ -1,117 +1,106 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 
 import { RichText } from "@/components/ui/RichText";
+import { KnobFace, knobClass, TunerScale } from "@/components/ui/Tuner";
 import { huaweiStartedAt } from "@/data/experience";
 import { heroGreetings, siteConfig } from "@/data/site";
-import { INTRO_HOLD_MS } from "@/hooks/useIntroOverlay";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useReveal } from "@/hooks/useReveal";
 import { useTranslation } from "@/i18n/LocaleProvider";
 import { yearsSince } from "@/lib/duration";
 
-const GREETING_INTERVAL_MS = 3200;
-
-/**
- * The hero enters while the splash is still lifting rather than after it, so
- * the page is already in motion when the curtain clears instead of sitting
- * there waiting to be started.
- */
-const STEP_MS = 80;
-
-function step(index: number): CSSProperties {
-  return {
-    "--reveal-delay": `${INTRO_HOLD_MS + index * STEP_MS}ms`,
-  } as CSSProperties;
-}
+const GREETING_INTERVAL_MS = 2800;
 
 export function Hero() {
   const t = useTranslation();
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [greetingIndex, setGreetingIndex] = useState(0);
-  const revealRef = useReveal<HTMLElement>();
+  const [turn, setTurn] = useState(0);
 
+  const greetings = [t.hero.greeting, ...heroGreetings];
+  const greetingIndex = turn % greetings.length;
+  const tuneNext = () => setTurn((current) => current + 1);
+
+  // Keyed on `turn`, so turning the knob by hand restarts the wait.
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    const timer = window.setInterval(
-      () => setGreetingIndex((index) => (index + 1) % heroGreetings.length),
-      GREETING_INTERVAL_MS,
-    );
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion]);
-
-  // Index is always in range, but the compiler cannot know that.
-  const greeting = heroGreetings[greetingIndex] ?? heroGreetings[0];
+    const timer = window.setTimeout(tuneNext, GREETING_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [prefersReducedMotion, turn]);
 
   return (
     <section
       id="hero"
-      ref={revealRef}
-      data-reveal-steps
       aria-labelledby="hero-heading"
-      className="mx-auto max-w-content px-gutter pb-section-y pt-32 sm:pt-40"
+      className="grid grid-cols-1 items-center gap-x-[4.5rem] gap-y-14 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:pb-[6.5rem] md:pt-[5.5rem]"
     >
-      <p
-        data-reveal-step
-        style={step(0)}
-        className="text-fluid-lg text-ink-muted"
-      >
-        {/* The word changes in place; announcing every swap would be noise. */}
-        <span
-          key={greeting}
-          aria-hidden
-          className="inline-block animate-fade-in font-medium text-ink motion-reduce:animate-none"
+      <div>
+        <p className="mb-[1.125rem] animate-rise text-lead text-ink-muted">
+          <strong
+            key={turn}
+            aria-hidden
+            className="inline-block animate-tune-in font-semibold text-ink"
+          >
+            {greetings[greetingIndex]}
+          </strong>
+          <span className="sr-only">{t.hero.greeting}</span>
+          {t.hero.introSuffix}
+        </p>
+
+        <h1
+          id="hero-heading"
+          className="animate-rise text-balance text-display font-medium [animation-delay:60ms]"
         >
-          {greeting}
-        </span>
-        <span className="sr-only">{t.hero.greeting}</span>
-        {t.hero.introSuffix}
-      </p>
+          {siteConfig.name}
+        </h1>
 
-      <h1
-        id="hero-heading"
-        data-reveal-step
-        style={step(1)}
-        className="mt-4 max-w-[18ch] text-fluid-3xl font-semibold tracking-tight text-ink"
-      >
-        {siteConfig.name}
-      </h1>
+        <p className="mt-[1.375rem] animate-rise text-tagline font-light [animation-delay:120ms]">
+          {t.hero.roleLine}
+        </p>
 
-      <p
-        data-reveal-step
-        style={step(2)}
-        className="mt-4 text-fluid-xl font-light text-ink-muted"
-      >
-        {t.hero.roleLine}
-      </p>
+        <p className="mt-7 max-w-[60ch] animate-rise text-ink-mid [animation-delay:180ms]">
+          <RichText
+            parts={t.hero.bio(yearsSince(huaweiStartedAt))}
+            tone="accent"
+          />
+        </p>
 
-      <p
-        data-reveal-step
-        style={step(3)}
-        className="mt-8 max-w-prose text-fluid-base text-ink-muted"
-      >
-        <RichText parts={t.hero.bio(yearsSince(huaweiStartedAt))} />
-      </p>
+        <div className="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
+          <a href="#projects" className="key key-on pressable">
+            {t.hero.ctaWork}
+          </a>
+          <a
+            href={siteConfig.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="key pressable"
+          >
+            {t.hero.ctaResume}
+            <span className="sr-only">{t.a11y.opensInNewTab}</span>
+          </a>
+        </div>
+      </div>
 
       <div
-        data-reveal-step
-        style={step(4)}
-        className="mt-10 flex flex-wrap items-center gap-3"
+        data-sink
+        className="radio hidden rounded-panel bg-panel p-7 shadow-raised md:block"
       >
-        <a
-          href="#projects"
-          className="rounded-pill bg-ink px-6 py-3 text-fluid-sm font-medium text-white transition-[background-color,transform] duration-200 ease-smooth hover:bg-ink-muted active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 motion-reduce:active:translate-y-0"
-        >
-          {t.hero.ctaWork}
-        </a>
-        <a
-          href={siteConfig.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-pill border border-line px-6 py-3 text-fluid-sm font-medium text-ink transition-[border-color,transform] duration-200 ease-smooth hover:border-ink active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 motion-reduce:active:translate-y-0"
-        >
-          {t.hero.ctaResume}
-        </a>
+        <div aria-hidden className="grille h-[15.75rem]" />
+
+        <div className="mt-8 flex items-center gap-7">
+          <TunerScale
+            position={(greetingIndex / (greetings.length - 1)) * 100}
+            entrance="animate-sweep"
+          />
+
+          <button
+            type="button"
+            onClick={tuneNext}
+            aria-label={t.hero.nextGreeting}
+            className={knobClass}
+          >
+            <KnobFace angle={(turn * 360) / greetings.length} />
+          </button>
+        </div>
       </div>
     </section>
   );

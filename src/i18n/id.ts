@@ -15,8 +15,8 @@ import { rt } from "@/i18n/richText";
 export const id: Dictionary = {
   meta: {
     jobTitle: "Front-end Developer",
-    description:
-      "Front-end developer di Bandung dan Jakarta. Empat tahun membangun dashboard operasional telekomunikasi dan memodernisasi front-end lawas ke React dan Next.js.",
+    description: (years) =>
+      `Front-end developer di Bandung dan Jakarta. Lebih dari ${years} tahun membangun dashboard operasional telekomunikasi dan memigrasikan front-end lawas ke React dan Next.js.`,
     siteName: (name) => `Portofolio ${name}`,
     portraitAlt: (name) => `Foto ${name}`,
     logoAlt: (name) => `${name}, kembali ke beranda`,
@@ -47,6 +47,7 @@ export const id: Dictionary = {
   hero: {
     greeting: "Halo",
     introSuffix: ", nama saya",
+    nextGreeting: "Sapaan berikutnya",
     roleLine: "Front-end Developer yang berbasis di Bandung & Jakarta.",
     bio: (years: number) =>
       rt(
@@ -74,13 +75,13 @@ export const id: Dictionary = {
       rt(
         "Sekarang saya bekerja sebagai developer di ",
         { emphasis: "Huawei Tech Investment" },
-        ", membangun tools berbasis web. Kebanyakan berupa dashboard operasional yang dibuka tim jaringan setiap pagi dan harus bisa mereka percaya.",
+        ", membangun tools berbasis web. Kebanyakan berupa dashboard operasional yang dibuka tim jaringan setiap pagi dan harus bisa mereka andalkan.",
       ),
       rt(
         "Di luar front-end, saya suka mengulik jaringan, pipeline CI/CD, dan perangkat homelab. Situs ini salah satu eksperimen itu: berjalan di server yang saya rakit dari laptop Asus 2013 yang menolak pensiun, dan dideploy lewat Git runner milik saya sendiri. Kalau kamu membaca ini, berarti si kakek masih kuat. 👴💪",
       ),
       rt(
-        "Saat jauh dari keyboard, biasanya saya ada di kedai kopi, bermain gim bersama teman, bermain tenis bersama klub atau teman-teman saya, atau menyimak playlist di ",
+        "Saat jauh dari keyboard, biasanya saya ada di kedai kopi lokal, menata aquascape, bermain tenis bersama klub atau teman-teman saya, atau menyimak playlist di ",
         { link: "Spotify", href: siteConfig.spotifyUrl },
         ".",
       ),
@@ -124,7 +125,6 @@ export const id: Dictionary = {
     visitLiveSite: "Kunjungi situsnya",
     notPubliclyAvailable: "Tidak tersedia untuk publik",
     allProjects: "Semua proyek",
-    detailHeading: "Detail proyek",
     problem: "Masalahnya",
     contribution: "Yang saya bangun",
     outcome: "Hasilnya",
@@ -136,7 +136,7 @@ export const id: Dictionary = {
 
   footer: {
     prompt: "Punya sesuatu yang perlu dibangun?",
-    note: "Terbuka untuk kesempatan apapun. Gambaran singkat soal pekerjaannya dan lini masa Anda sudah cukup untuk memulai percakapan.",
+    note: "Terbuka untuk berbagai peluang. Gambaran singkat soal pekerjaan dan lini masanya sudah cukup untuk memulai percakapan.",
     credit: (name) =>
       `Dirancang dan dibangun oleh ${name}. Di-hosting sendiri dengan Next.js.`,
   },
@@ -166,10 +166,11 @@ export const id: Dictionary = {
         highlights: [
           "Merombak dan memelihara aplikasi web berskala besar sepanjang transformasi XL Axiata menjadi XLSmart, meningkatkan visibilitas operasional bagi Service Operation Center.",
           "Memimpin migrasi XLMS untuk modul-modul lawas yang kritikal ke Next.js dan Tailwind CSS, memangkas waktu pengembangan sekitar 50% dan mempercepat waktu muat sekitar 20%.",
-          "Membangun dashboard eksekutif dengan Next.js, FusionCharts, Tailwind CSS, dan Material UI untuk pemantauan KPI dan performa layanan secara real-time oleh pemangku kepentingan level C.",
+          "Membangun dashboard eksekutif dengan Next.js, FusionCharts, Tailwind CSS, dan Material UI untuk pemantauan KPI dan performa layanan secara real-time oleh pemangku kepentingan C-level.",
           "Merilis 40+ dashboard analitik telekomunikasi yang melayani 500+ pengguna harian, lengkap dengan grafik, tabel, dan peta berbasis Recharts dan FusionCharts.",
           "Menerapkan Atomic Design dan arsitektur modular, meningkatkan penggunaan ulang komponen dan memangkas waktu pengembangan sekitar 30%.",
           "Menjaga aplikasi pelaporan dan analitik React lawas tetap berjalan tanpa gangguan selama proses modernisasi.",
+          "Merancang dan mengembangkan Artemis, ruang kerja grafik bertenaga AI yang sepenuhnya disesuaikan untuk tim internal, dengan alat visualisasi khusus, integrasi model AI kustom, dan pengelolaan model yang di-hosting di server.",
         ],
       },
       stara: {
@@ -217,15 +218,15 @@ export const id: Dictionary = {
       },
       next_pmt_cmt: {
         summary:
-          "Dasbor pemantauan terpusat untuk XLSmart, menyajikan performa Telco API secara real-time dari tingkat nasional hingga kecamatan pada tampilan layar besar Network Operations Center.",
+          "Dashboard pemantauan terpusat untuk XLSmart, menyajikan performa Telco API secara real-time dari tingkat nasional hingga kecamatan pada tampilan layar besar Network Operations Center.",
         contribution:
-          "Memimpin desain sistem, migrasi, dan pengembangan menggunakan Next, Zustand, dan Recharts.",
+          "Memimpin arsitektur sistem, migrasi, dan pengembangan front-end menggunakan Next.js, Zustand, dan Recharts.",
         role: "Front-end Developer",
         year: "2023 – Sekarang",
         problem:
-          "Tim Network Operations Center (NOC) dan pemangku kepentingan membutuhkan platform monitoring terpusat untuk memantau performa Telco API secara real-time di level Nasional, Provinsi, Kota, dan Kecamatan. Sebelumnya, dashboard penting tersebar di berbagai sistem, termasuk PMT-CMT, sehingga menyulitkan pemantauan cepat, analisis insiden, dan pengambilan keputusan saat terjadi gangguan jaringan.",
+          "Tim Network Operations Center (NOC) dan pemangku kepentingan bisnis membutuhkan platform pemantauan terpusat untuk melacak performa Telco API secara real-time di tingkat nasional, provinsi, kota, dan kecamatan. Sebelumnya, dashboard operasional yang krusial tersebar di berbagai sistem, termasuk PMT-CMT, sehingga sulit memantau kesehatan jaringan, menyelidiki insiden, dan mengambil keputusan operasional tepat waktu.",
         outcome:
-          "Membangun dashboard monitoring terpusat yang mengonsolidasikan dashboard krusial dari PMT-CMT ke dalam satu platform modern yang dioptimalkan untuk tampilan big-screen NOC. Solusi ini memberikan visibilitas real-time terhadap performa Telco API di seluruh wilayah operasional, mempercepat deteksi gangguan, meningkatkan efisiensi monitoring, dan mendukung pengambilan keputusan operasional yang lebih cepat.",
+          "Merilis platform pemantauan terpusat yang menyatukan dashboard PMT-CMT yang krusial ke dalam satu solusi modern, dioptimalkan untuk layar besar NOC yang beroperasi 24/7. Platform ini memberikan visibilitas real-time atas performa Telco API di seluruh wilayah operasional, mempercepat deteksi insiden, meningkatkan efisiensi pemantauan, dan memungkinkan pengambilan keputusan operasional berbasis data yang lebih cepat.",
       },
       "xl-axiata": {
         summary:

@@ -20,6 +20,9 @@ const entries = [
       "Tailwind CSS",
       "Material UI",
       "FusionCharts",
+      "Highcharts",
+      "Leaflet",
+      "Zustand",
     ],
   },
   {

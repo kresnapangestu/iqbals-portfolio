@@ -4,28 +4,17 @@ import type { RichText as RichTextParts } from "@/i18n/types";
 
 interface RichTextProps {
   readonly parts: RichTextParts;
-  /** `inverse` sits on dark surfaces, `default` on light ones. */
-  readonly tone?: "default" | "inverse";
+  readonly tone?: "default" | "accent";
 }
 
 const emphasisClass = {
-  default: "font-medium text-ink",
-  inverse: "text-white",
-} as const;
-
-const linkClass = {
-  default:
-    "rounded-sm text-accent-ink underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2",
-  inverse:
-    "rounded-sm text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-inverse",
+  default: "font-semibold text-ink",
+  accent: "font-semibold text-orange-ink",
 } as const;
 
 /**
- * Renders a translated paragraph that carries inline emphasis or a link.
- *
- * The alternative — splitting the sentence into three strings around the
- * emphasised word — bakes English word order into every other language. Here a
- * translator moves the emphasised part wherever their grammar puts it.
+ * Renders a translated paragraph that carries inline emphasis or a link, so a
+ * translator can move the emphasised part wherever their grammar puts it.
  */
 export function RichText({ parts, tone = "default" }: RichTextProps) {
   return (
@@ -36,9 +25,9 @@ export function RichText({ parts, tone = "default" }: RichTextProps) {
         }
         if ("emphasis" in part) {
           return (
-            <span key={index} className={emphasisClass[tone]}>
+            <strong key={index} className={emphasisClass[tone]}>
               {part.emphasis}
-            </span>
+            </strong>
           );
         }
         return (
@@ -47,7 +36,7 @@ export function RichText({ parts, tone = "default" }: RichTextProps) {
             href={part.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={linkClass[tone]}
+            className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4 transition-[text-decoration-thickness] duration-150 hover:decoration-4"
           >
             {part.link}
           </a>

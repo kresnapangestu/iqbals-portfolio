@@ -1,43 +1,40 @@
 import type { Config } from "tailwindcss";
 
-/**
- * Design tokens for the portfolio.
- *
- * The palette is the one the site already had — black surfaces, white type, and
- * the signature yellow — expressed as named tokens instead of hex literals
- * scattered through inline styles. `accent.ink` is a darkened member of the same
- * yellow family, added because the original gold did not meet AA on white.
- */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}", "./pages/**/*.{ts,tsx}"],
   theme: {
-    extend: {
-      // The fixed social rail and email sit in the viewport gutters, so they may
-      // only appear once the viewport is wider than the content column plus the
-      // room both rails need. Below this they would sit on top of the content.
-      screens: {
-        rail: "1440px",
-      },
+    screens: {
+      sm: "681px",
+      md: "861px",
+      lg: "1001px",
+    },
 
+    extend: {
       colors: {
-        ink: {
-          DEFAULT: "#0B0B0B",
-          muted: "#5C5C5C",
-          subtle: "#8A8A8A",
-        },
-        surface: {
-          DEFAULT: "#FFFFFF",
-          inverse: "#0B0B0B",
-          raised: "#F6F6F3",
-        },
-        accent: {
-          DEFAULT: "#FFF66B",
-          // Readable on white (~5.6:1) where the signature yellow is not.
-          ink: "#6F6000",
-        },
+        case: "#E4E3DE",
+        panel: "#F4F3EF",
+        key: "#F7F6F3",
+        well: "#CFCDC5",
         line: {
-          DEFAULT: "#E5E5E0",
-          inverse: "rgba(255, 255, 255, 0.16)",
+          DEFAULT: "#C6C4BC",
+          soft: "#D6D4CC",
+        },
+        ink: {
+          DEFAULT: "#1C1C1A",
+          soft: "#3A3935",
+          mid: "#4B4A46",
+          muted: "#5A5954",
+        },
+        slab: "#232321",
+        paper: {
+          DEFAULT: "#F1F0EC",
+          muted: "#BDBBB3",
+        },
+        orange: {
+          DEFAULT: "#ED8008",
+          press: "#D97406",
+          // The signal orange is 2.1:1 on `case`; this is its AA text form.
+          ink: "#984B00",
         },
       },
 
@@ -45,67 +42,96 @@ const config: Config = {
         sans: ['"Funnel Display"', "system-ui", "sans-serif"],
       },
 
-      // Fluid scale. Every step interpolates between its 320px and 1440px value,
-      // so type is intentional at every width instead of only at breakpoints.
       fontSize: {
-        "fluid-xs": ["clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem)", "1.5"],
-        "fluid-sm": ["clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem)", "1.6"],
-        "fluid-base": ["clamp(1rem, 0.95rem + 0.25vw, 1.125rem)", "1.65"],
-        "fluid-lg": ["clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem)", "1.55"],
-        "fluid-xl": ["clamp(1.375rem, 1.2rem + 0.8vw, 2rem)", "1.35"],
-        "fluid-2xl": ["clamp(1.75rem, 1.4rem + 1.6vw, 3rem)", "1.2"],
-        "fluid-3xl": ["clamp(2.25rem, 1.6rem + 3.2vw, 4.5rem)", "1.05"],
+        chip: ["0.875rem", "1.6"],
+        credit: ["0.9375rem", "1.6"],
+        small: ["1rem", "1.6"],
+        copy: ["1.0625rem", "1.6"],
+        prose: ["1.125rem", "1.6"],
+        note: ["1.25rem", "1.6"],
+        lead: ["1.3125rem", "1.6"],
+        title: ["1.375rem", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
+        role: ["1.5rem", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
+        project: ["2.375rem", { lineHeight: "1.08", letterSpacing: "-0.025em" }],
+        tagline: ["clamp(1.25rem, 2.1vw, 1.625rem)", "1.35"],
+        mail: [
+          "clamp(1.0625rem, 3.3vw, 2.5rem)",
+          { lineHeight: "1.25", letterSpacing: "-0.02em" },
+        ],
+        heading: [
+          "clamp(2rem, 3.6vw, 2.75rem)",
+          { lineHeight: "1.1", letterSpacing: "-0.02em" },
+        ],
+        display: [
+          "clamp(2.625rem, 5.6vw, 4.375rem)",
+          { lineHeight: "1.02", letterSpacing: "-0.028em" },
+        ],
       },
 
-      // One spacing rhythm, referenced by name instead of tuned per element.
       spacing: {
-        "section-y": "clamp(4rem, 3rem + 6vw, 9rem)",
-        gutter: "clamp(1.25rem, 0.75rem + 2.5vw, 4rem)",
+        gutter: "clamp(1.25rem, 3.4vw, 2.5rem)",
+        header: "4.75rem",
       },
 
       maxWidth: {
-        content: "76rem",
-        prose: "68ch",
+        content: "75rem",
+        prose: "62ch",
       },
 
       borderRadius: {
-        card: "1.25rem",
+        chip: "0.1875rem",
+        frame: "0.25rem",
+        panel: "0.75rem",
+        slab: "0.875rem",
         pill: "999px",
       },
 
-      // The one sanctioned shadow. It is a response to hover, never ambient.
       boxShadow: {
-        lift: "0 4px 24px rgba(0, 0, 0, 0.08)",
+        recess: "inset 0 1px 2px rgba(28, 28, 26, 0.22)",
+        thumb: "0 1px 2px rgba(28, 28, 26, 0.3)",
+        tile: "0 1px 2px rgba(28, 28, 26, 0.25)",
+        raised:
+          "inset 0 1px 0 #fff, 0 1px 2px rgba(28, 28, 26, 0.25), 0 18px 36px -18px rgba(28, 28, 26, 0.28)",
+        card: "0 1px 2px rgba(28, 28, 26, 0.22), 0 10px 14px -10px rgba(28, 28, 26, 0.35)",
+        "card-lift":
+          "0 1px 2px rgba(28, 28, 26, 0.22), 0 20px 26px -14px rgba(28, 28, 26, 0.45)",
+        lift: "0 5px 10px -3px rgba(28, 28, 26, 0.4)",
+        press: "inset 0 2px 4px rgba(28, 28, 26, 0.35)",
       },
 
       transitionTimingFunction: {
-        smooth: "cubic-bezier(0.4, 0, 0.2, 1)",
-        // Exponential ease-out. Leaves immediately and settles slowly, so an
-        // arrival reads as decided rather than as something being eased in.
-        reveal: "cubic-bezier(0.16, 1, 0.3, 1)",
-      },
-
-      transitionDuration: {
-        DEFAULT: "200ms",
+        settle: "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        dial: "cubic-bezier(0.3, 0, 0.1, 1)",
       },
 
       keyframes: {
-        "fade-rise": {
-          from: { opacity: "0", transform: "translateY(0.75rem)" },
-          to: { opacity: "1", transform: "none" },
+        rise: { from: { transform: "translateY(18px)" } },
+        appear: { from: { opacity: "0" } },
+        "tune-in": { from: { opacity: "0", transform: "translateY(0.45em)" } },
+        sweep: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "45%": { transform: "translateX(100%)" },
         },
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
+        hunt: {
+          "0%": { transform: "translateX(0)" },
+          "40%": { transform: "translateX(100%)" },
+          "70%": { transform: "translateX(45%)" },
         },
+        catch: {
+          "0%, 60%": { fill: "#1C1C1A" },
+          "40%": { fill: "#ED8008" },
+        },
+        wait: { "50%": { backgroundColor: "#DEDCD5" } },
       },
 
-      // `forwards`, never `both`: `both` applies the keyframe's *start* state
-      // before the animation runs, which leaves content at opacity 0 whenever
-      // animations are throttled (background tab) or never start.
       animation: {
-        "fade-rise": "fade-rise 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards",
-        "fade-in": "fade-in 400ms cubic-bezier(0.4, 0, 0.2, 1) forwards",
+        rise: "rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards",
+        appear: "appear 300ms ease-out",
+        "tune-in": "tune-in 280ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        sweep: "sweep 1300ms 350ms cubic-bezier(0.5, 0, 0.2, 1)",
+        hunt: "hunt 1500ms 350ms cubic-bezier(0.5, 0, 0.2, 1) backwards",
+        catch: "catch 500ms backwards",
+        wait: "wait 1400ms ease-in-out infinite",
       },
     },
   },

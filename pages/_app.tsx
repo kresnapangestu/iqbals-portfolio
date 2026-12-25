@@ -17,7 +17,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <LocaleProvider>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0B0B0B" />
+        <meta name="theme-color" content="#E4E3DE" />
       </Head>
       <Component {...pageProps} />
     </LocaleProvider>

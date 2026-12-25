@@ -14,44 +14,84 @@ const entries = [
   {
     id: "artemis",
     name: "Artemis AI Studio",
-    imageSrc: "/images/artemis_brand.webp",
-    // Full UI/brand asset in one image, not a decorative crop — show the whole thing.
-    fit: "contain",
+    image: {
+      src: "/images/artemis_brand.webp",
+      width: 3500,
+      height: 2000,
+    },
     gallery: [
-      "/images/artemis_brand_icon.webp",
-      "/images/artemis_brand_wordmark.webp",
-      "/images/artemis_login.webp",
-      "/images/artemis_studio.webp",
+      [
+        {
+          src: "/images/artemis_brand_icon.webp",
+          width: 1500,
+          height: 1500,
+        },
+        {
+          src: "/images/artemis_brand_wordmark.webp",
+          width: 2625,
+          height: 1500,
+        },
+      ],
+      [
+        {
+          src: "/images/artemis_login.webp",
+          width: 2560,
+          height: 1357,
+        },
+      ],
+      [
+        {
+          src: "/images/artemis_studio.webp",
+          width: 1600,
+          height: 846,
+        },
+      ],
     ],
-    galleryLayout: ["half", "half", "full", "full"],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     // Self-hosted, frontend-only — not publicly deployed, so no `url`.
   },
   {
     id: "next_pmt_cmt",
     name: "XLSmart Next PMT/CMT",
-    imageSrc: "/images/next-pmt-cmt-v2.webp",
-    technologies: ["Next JS", "Zustand", "Recharts", "Leaflet"],
+    image: {
+      src: "/images/next-pmt-cmt-v2.webp",
+      width: 3588,
+      height: 1778,
+    },
+    technologies: ["Next.js", "Zustand", "Recharts", "Leaflet"],
     company: "Huawei",
   },
   {
     id: "xl-axiata",
     name: "XLSmart PMT/CMT",
-    imageSrc: "/images/ui-pmt-cmt.webp",
-    technologies: ["React", "Material UI", "FusionCharts", "Leaflet Maps"],
+    image: {
+      src: "/images/ui-pmt-cmt.webp",
+      width: 13882,
+      height: 7246,
+    },
+    technologies: ["React", "Material UI", "FusionCharts", "Leaflet"],
     company: "Huawei",
   },
   {
     id: "ourinvitation",
     name: "Ourinvitation.id",
-    imageSrc: "/images/ourinvitation.webp",
+    image: {
+      src: "/images/ourinvitation.webp",
+      width: 1440,
+      height: 1033,
+    },
     technologies: ["React", "Next.js", "Tailwind CSS", "SCSS"],
     url: "https://ourinvitation.id",
+    cropFrom: "top",
   },
   {
     id: "bpdlh",
     name: "BPDLH Management System",
-    imageSrc: "/images/bpdlh.webp",
+    image: {
+      src: "/images/bpdlh.webp",
+      width: 1440,
+      height: 1024,
+    },
     technologies: ["React", "Identity Server", "React Hook Form", "Redux"],
     company: "STARA",
     // Internal government system, so no `url`.
@@ -59,15 +99,31 @@ const entries = [
   {
     id: "mybki",
     name: "myBKI",
-    imageSrc: "/images/bki.webp",
+    image: {
+      src: "/images/bki.webp",
+      width: 1600,
+      height: 1034,
+    },
     technologies: ["React", "Formik"],
     company: "Qtasnim",
   },
   {
     id: "masukbersama",
     name: "MasukBersama",
-    imageSrc: "/images/masukbersama_exam.webp",
-    gallery: ["/images/masukbersama_landingpage.webp"],
+    image: {
+      src: "/images/masukbersama_exam.webp",
+      width: 1286,
+      height: 832,
+    },
+    gallery: [
+      [
+        {
+          src: "/images/masukbersama_landingpage.webp",
+          width: 1440,
+          height: 1034,
+        },
+      ],
+    ],
     technologies: ["Next.js", "Tailwind CSS", "Figma"],
     url: "https://masukbersama.vercel.app",
     company: "Sama",
@@ -75,7 +131,11 @@ const entries = [
   {
     id: "mubarokulhuda",
     name: "SPP Mubarokulhuda",
-    imageSrc: "/images/mubarokulhuda.webp",
+    image: {
+      src: "/images/mubarokulhuda.webp",
+      width: 1600,
+      height: 1034,
+    },
     technologies: ["React", "Figma"],
     company: "Self Employed",
   },

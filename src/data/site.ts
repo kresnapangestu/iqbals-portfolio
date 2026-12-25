@@ -46,14 +46,12 @@ export const socialLinks: readonly SocialLink[] = [
 ];
 
 /**
- * Greetings cycled in the hero. Deliberately *not* translated: the point is the
- * spread of languages itself, and it reads the same whichever locale is active.
+ * Greetings the hero cycles through after the visitor's own language, which
+ * comes from the dictionary. Not translated: the spread is the point.
  */
 export const heroGreetings: readonly string[] = [
-  "Hello",
   "Nǐ hǎo",
   "Bonjour",
-  "Halo",
   "Konnichiwa",
   "Ahoj",
   "Hola",

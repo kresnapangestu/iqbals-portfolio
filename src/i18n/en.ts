@@ -24,8 +24,8 @@ import type { EmploymentType, SectionId } from "@/types";
 export const en = {
   meta: {
     jobTitle: "Front-end Developer",
-    description:
-      "Front-end developer in Bandung and Jakarta. Four years building telecom operations dashboards and migrating legacy front-ends to React and Next.js.",
+    description: (years: number) =>
+      `Front-end developer in Bandung and Jakarta. Over ${years} years building telecom operations dashboards and migrating legacy front-ends to React and Next.js.`,
     siteName: (name: string) => `${name} portfolio`,
     portraitAlt: (name: string) => `Portrait of ${name}`,
     logoAlt: (name: string) => `${name}, back to home`,
@@ -58,6 +58,7 @@ export const en = {
     /** Read aloud in place of the rotating greeting, which changes silently. */
     greeting: "Hello",
     introSuffix: ", my name is",
+    nextGreeting: "Next greeting",
     roleLine: "Front-end Developer based in Bandung & Jakarta.",
     bio: (years: number) =>
       rt(
@@ -135,8 +136,6 @@ export const en = {
     visitLiveSite: "Visit live site",
     notPubliclyAvailable: "Not publicly available",
     allProjects: "All projects",
-    /** Screen-reader heading for the collapsible detail stack. */
-    detailHeading: "Project detail",
     problem: "The problem",
     contribution: "What I built",
     outcome: "Outcome",

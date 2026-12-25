@@ -26,7 +26,7 @@ export function LocaleFade({
   return (
     <div
       className={cn(
-        "transition-opacity duration-150 ease-smooth motion-reduce:transition-none",
+        "transition-opacity duration-150",
         isSwapping ? "opacity-30" : "opacity-100",
         className,
       )}

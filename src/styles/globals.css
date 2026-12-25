@@ -7,26 +7,230 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Anchor targets clear the fixed header. */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: theme("spacing.header");
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-surface font-sans text-ink antialiased;
-    /* Nothing in the layout is wider than the viewport; this makes that a rule. */
-    overflow-x: hidden;
+    @apply bg-case font-sans text-copy text-ink antialiased;
   }
 
-  /* Consistent, visible focus for anything the browser focuses. */
   :focus-visible {
-    outline: 2px solid theme("colors.accent.ink");
-    outline-offset: 2px;
+    outline: 3px solid theme("colors.ink.DEFAULT");
+    outline-offset: 3px;
   }
 
   ::selection {
-    @apply bg-accent text-ink;
+    @apply bg-orange text-ink;
   }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-gutter;
+  }
+
+  .key {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center rounded-pill bg-key px-7 text-center font-semibold;
+    box-shadow:
+      0 1px 2px rgba(28, 28, 26, 0.28),
+      inset 0 1px 0 #fff;
+  }
+
+  .key-on {
+    @apply bg-orange;
+    box-shadow:
+      0 1px 2px rgba(28, 28, 26, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .pressable {
+    transition:
+      translate 180ms theme("transitionTimingFunction.settle"),
+      transform 120ms,
+      box-shadow 180ms,
+      background-color 180ms;
+  }
+
+  .pressable:active {
+    translate: 0 1px;
+    transform: scale(0.98);
+    box-shadow: theme("boxShadow.press");
+  }
+
+  .grille {
+    background: radial-gradient(
+        circle,
+        theme("colors.ink.DEFAULT") 0 3.1px,
+        transparent 3.7px
+      )
+      0 0 / 14px 14px round;
+    transition: opacity 120ms;
+  }
+
+  .radio:has(.knob:active) .grille {
+    opacity: 0.45;
+  }
+
+  .knob {
+    box-shadow:
+      0 2px 3px rgba(28, 28, 26, 0.35),
+      0 8px 14px -4px rgba(28, 28, 26, 0.3),
+      inset 0 1px 0 #fff;
+  }
+
+  /* Reaching for home tunes the radio back to the first station. */
+  .lost:has(a:hover, a:focus-visible) [data-tuned] {
+    transform: none !important;
+  }
+
+  .social-key {
+    background: radial-gradient(circle at 50% 30%, #4a4946, #373633 70%);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .underline-draw {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
+      no-repeat;
+    transition: background-size 350ms theme("transitionTimingFunction.settle");
+  }
+
+  .underline-draw:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  @media (hover: hover) {
+    .pressable:hover:not(:active) {
+      translate: 0 -2px;
+      box-shadow: theme("boxShadow.lift");
+    }
+
+    .key-on:hover {
+      @apply bg-orange-press;
+    }
+
+    .underline-draw:hover {
+      background-size: 100% 2px;
+    }
+  }
+}
+
+/* `useReveal` hides an element from script and shows it once, so markup that
+   the script never reaches stays visible. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity 600ms theme("transitionTimingFunction.settle"),
+    transform 600ms theme("transitionTimingFunction.settle");
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal-step="rule"] {
+  transform-origin: left;
+}
+
+[data-reveal-step="rule"][data-reveal="hidden"] {
+  opacity: 1;
+  transform: scaleX(0);
+}
+
+[data-reveal-step="rule"][data-reveal="shown"] {
+  transition-duration: 900ms;
+}
+
+[data-reveal-step="needle"][data-reveal="hidden"] {
+  opacity: 1;
+  transform: none !important;
+}
+
+[data-reveal-step="needle"] {
+  transition: transform 700ms theme("transitionTimingFunction.dial");
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(48px);
+  }
+}
+
+[data-drift] {
+  scale: 1.11;
+}
+
+[data-scroll-progress] {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scroll-progress] {
+      transform: none;
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+
+    [data-drift] {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    [data-sink] {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 600px;
+    }
+  }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 300ms theme("transitionTimingFunction.settle"),
+      content-visibility 300ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: theme("transitionTimingFunction.settle");
+}
+
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: theme("transitionTimingFunction.settle");
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,126 +240,18 @@
 
   *,
   *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Motion
-   ---------------------------------------------------------------------------
-   Everything below is written so the *finished* state is the default. Script
-   applies the starting state before first paint, which means server markup, a
-   crawler, a failed bundle, and reduced motion all see completed content.
-   -------------------------------------------------------------------------*/
-
-:root {
-  /* Exponential ease-out — the arrival curve for every entrance on the site. */
-  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Scroll reveal and mount entrance. `useReveal` flips `data-reveal` between
-   `hidden` and `shown`; an element it never reaches keeps the finished state. */
-[data-reveal],
-[data-reveal-step] {
-  transition:
-    opacity 700ms var(--ease-reveal),
-    transform 700ms var(--ease-reveal);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-reveal="hidden"]:not([data-reveal-steps]),
-[data-reveal="hidden"][data-reveal-steps] [data-reveal-step] {
-  opacity: 0;
-  /* The system's travel ceiling. Further reads as the page assembling itself. */
-  transform: translateY(0.75rem);
-}
-
-/* The section rule draws instead of rising: a channel being switched on, which
-   is the one entrance on this site that is authored rather than generic. */
-[data-reveal-rule] {
-  transform-origin: left center;
-  transition: transform 900ms var(--ease-reveal);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-reveal="hidden"] [data-reveal-rule] {
-  transform: scaleX(0);
-}
-
-/* Reading position, drawn as the header's own hairline. Scroll-driven, so it
-   costs no script; where the timeline is unsupported the declaration drops and
-   the bar simply stays at its static scaleX(0). */
-@keyframes scroll-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-[data-scroll-progress] {
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-@supports (animation-timeline: scroll()) {
-  [data-scroll-progress] {
-    animation: scroll-progress linear forwards;
-    animation-timeline: scroll(root block);
-  }
-}
-
-/* Depth on the one image large enough to carry it. `translate` rather than
-   `transform` so it composes with the frame's own scale instead of replacing
-   it. `both` is correct here and only here: the held value is a few pixels of
-   offset, not an opacity that could strand the content invisible. */
-@keyframes parallax-drift {
-  from {
-    translate: 0 var(--parallax, 0.875rem);
-  }
-  to {
-    translate: 0 calc(var(--parallax, 0.875rem) * -1);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-parallax] {
-      animation: parallax-drift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
-}
-
-/* Cross-page continuity. The project thumbnail is named per project, so the
-   card the visitor clicked morphs into the detail image instead of the two
-   pages cross-fading past each other. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 300ms;
-  animation-timing-function: var(--ease-reveal);
-}
-
-::view-transition-group(*) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--ease-reveal);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-parallax],
-  [data-scroll-progress] {
-    animation: none !important;
-  }
-
+  *::after,
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
   }
 }

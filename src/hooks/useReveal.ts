@@ -1,64 +1,56 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 
-/**
- * `useLayoutEffect` on the client, `useEffect` on the server.
- *
- * The hidden state has to land before the browser paints, or the content
- * flashes in and then hides itself. On the server there is no paint and React
- * warns about the layout variant, so the effect variant stands in.
- */
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+const STEP_MS = 70;
+
 /**
- * Reveals an element the first time it enters the viewport.
+ * Reveals every `[data-reveal-step]` inside the element, once, as it enters the
+ * viewport. Steps arriving together follow each other.
  *
- * The element is **finished** in the markup. This hook applies the starting
- * state itself, before first paint, and removes it once the element is in
- * view — so server HTML, a crawler, a blocked bundle, and a reduced-motion
- * visitor all get the completed page rather than an empty one.
- *
- * Stagger: mark the element `data-reveal-steps` and give each child
- * `data-reveal-step` with its own `--reveal-delay`. The container then holds
- * the trigger and the children carry the motion.
+ * Markup ships finished and the starting state is applied here, so crawlers,
+ * failed bundles, and reduced motion all get the complete page. Steps already
+ * on screen are left alone rather than hidden after the visitor has seen them.
  */
 export function useReveal<T extends HTMLElement = HTMLDivElement>(): RefObject<T> {
   const ref = useRef<T>(null);
 
   useIsomorphicLayoutEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    // Reduced motion is read here rather than through the shared hook: that one
-    // corrects itself in an effect, which is a paint too late to matter.
+    const root = ref.current;
+    if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!("IntersectionObserver" in window)) return;
 
-    element.dataset.reveal = "hidden";
+    const steps = [
+      ...root.querySelectorAll<HTMLElement>("[data-reveal-step]"),
+    ].filter((step) => step.getBoundingClientRect().top >= window.innerHeight);
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        element.dataset.reveal = "shown";
-        observer.disconnect();
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, index) => {
+            const step = target as HTMLElement;
+            step.style.setProperty("--reveal-delay", `${index * STEP_MS}ms`);
+            step.dataset.reveal = "shown";
+            observer.unobserve(step);
+          });
       },
-      {
-        // The bottom edge is pulled in a shade, so a block starts moving once it
-        // is genuinely being read rather than the instant its first pixel clears
-        // the fold.
-        //
-        // The top edge is pushed far out of the document instead, which makes
-        // "already scrolled past" count as arrived. Without it, a hash link or a
-        // restored scroll position jumps the page in a single frame — the blocks
-        // above it never intersect at any sampled frame, and stay invisible for
-        // the rest of the visit.
-        rootMargin: "10000px 0px -8% 0px",
-        threshold: 0.01,
-      },
+      // The open top edge counts "already scrolled past" as arrived, so a jump
+      // to an anchor never strands the content above it.
+      { rootMargin: "100000px 0px -8% 0px" },
     );
 
-    observer.observe(element);
-    return () => observer.disconnect();
+    steps.forEach((step) => {
+      step.dataset.reveal = "hidden";
+      observer.observe(step);
+    });
+
+    return () => {
+      observer.disconnect();
+      steps.forEach((step) => delete step.dataset.reveal);
+    };
   }, []);
 
   return ref;

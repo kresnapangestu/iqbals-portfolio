@@ -27,30 +27,27 @@ export interface Experience {
   readonly technologies: readonly string[];
 }
 
+/** Intrinsic size travels with the path so layout is reserved before it loads. */
+export interface ProjectImage {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 export interface Project {
   readonly id: string;
   /** Product name. A proper noun — not translated. */
   readonly name: string;
-  readonly imageSrc: string;
-  /** `cover` (default) crops to fill; `contain` shows the whole screenshot uncropped. */
-  readonly fit?: "cover" | "contain";
+  readonly image: ProjectImage;
+  /** Edge the card crop keeps. Centred when omitted. */
+  readonly cropFrom?: "top";
   readonly technologies: readonly string[];
   /** Live site or case study. Absent when the work is not publicly viewable. */
   readonly url?: string;
   /** Employer or client the work was done under, where one applies. */
   readonly company?: string;
-  /**
-   * Extra screenshots beyond `imageSrc`. The gallery adapts from a single
-   * full-bleed tile to a grid as more are supplied.
-   */
-  readonly gallery?: readonly string[];
-  /**
-   * Width hint per `gallery` image (index-aligned with `gallery`, not
-   * `imageSrc` — that one is always a full-width row). Omit for every image
-   * full width, the default single-column stack. `"half"` pairs with its
-   * neighbours two-up at `sm` and above; still full width below that.
-   */
-  readonly galleryLayout?: readonly ("full" | "half")[];
+  /** Extra screenshots, as rows. Images sharing a row share its height. */
+  readonly gallery?: readonly (readonly ProjectImage[])[];
 }
 
 export interface NavigationItem {

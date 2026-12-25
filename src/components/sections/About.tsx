@@ -8,56 +8,39 @@ import { useTranslation } from "@/i18n/LocaleProvider";
 
 export function About() {
   const t = useTranslation();
-  const revealRef = useReveal<HTMLDivElement>();
+  const revealRef = useReveal<HTMLElement>();
 
   return (
     <section
       id="about"
+      ref={revealRef}
       aria-labelledby="about-heading"
-      className="scroll-mt-20 bg-surface-inverse px-gutter py-section-y text-white"
+      className="relative py-16 md:py-[6.5rem]"
     >
-      <div className="mx-auto max-w-content">
-        <SectionHeading
-          id="about-heading"
-          index="01"
-          title={t.about.heading}
-          tone="inverse"
-        />
+      <SectionHeading id="about-heading" index="01" title={t.about.heading} />
+
+      <div className="grid grid-cols-1 items-start gap-x-[4.5rem] gap-y-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div data-reveal-step className="overflow-clip rounded-frame">
+          <Image
+            src="/images/portrait.jpg"
+            alt={t.meta.portraitAlt(siteConfig.name)}
+            width={752}
+            height={752}
+            sizes="(min-width: 861px) 440px, 100vw"
+            data-drift
+            className="h-auto w-full"
+          />
+        </div>
 
         <div
-          ref={revealRef}
-          data-reveal-steps
-          className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:items-start md:gap-14"
+          data-reveal-step
+          className="grid max-w-prose gap-[1.375rem] text-prose text-ink-soft"
         >
-          <div
-            data-reveal-step
-            className="relative mx-auto aspect-square w-48 overflow-hidden rounded-card sm:w-64 md:mx-0 md:w-full md:max-w-sm"
-          >
-            {/* The portrait drifts against the column as the section passes.
-                It is scaled past its frame so the drift never uncovers an edge,
-                and the whole effect is a scroll timeline — no script, and
-                nothing at all where the timeline is unsupported. */}
-            <Image
-              src="/images/profile_picture.png"
-              alt={t.meta.portraitAlt(siteConfig.name)}
-              fill
-              sizes="(min-width: 768px) 24rem, 16rem"
-              data-parallax
-              className="scale-110 object-cover"
-            />
-          </div>
-
-          <div
-            data-reveal-step
-            style={{ "--reveal-delay": "90ms" } as React.CSSProperties}
-            className="space-y-5 text-fluid-base text-white/75"
-          >
-            {t.about.paragraphs.map((paragraph, index) => (
-              <p key={index}>
-                <RichText parts={paragraph} tone="inverse" />
-              </p>
-            ))}
-          </div>
+          {t.about.paragraphs.map((paragraph, index) => (
+            <p key={index}>
+              <RichText parts={paragraph} />
+            </p>
+          ))}
         </div>
       </div>
     </section>

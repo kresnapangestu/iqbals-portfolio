@@ -1,8 +1,9 @@
-import { experienceData } from "@/data/experience";
+import { experienceData, huaweiStartedAt } from "@/data/experience";
 import { projectItems, type ProjectEntry } from "@/data/projects";
 import { siteConfig, socialLinks } from "@/data/site";
 import type { Dictionary, Locale } from "@/i18n";
 import { localeConfig, projectCopy } from "@/i18n";
+import { yearsSince } from "@/lib/duration";
 
 /** Every technology named anywhere in the content, deduplicated. */
 function knownTechnologies(): string[] {
@@ -33,7 +34,7 @@ export function buildPersonSchema(t: Dictionary) {
     url: siteConfig.url,
     image: `${siteConfig.url}/images/profile_picture.png`,
     jobTitle: t.meta.jobTitle,
-    description: t.meta.description,
+    description: t.meta.description(yearsSince(huaweiStartedAt)),
     email: `mailto:${siteConfig.email}`,
     address: {
       "@type": "PostalAddress",
@@ -83,7 +84,7 @@ export function buildProjectSchema(project: ProjectEntry, t: Dictionary) {
       name: project.name,
       url: projectUrl,
       description: copy.summary,
-      image: `${siteConfig.url}${project.imageSrc}`,
+      image: `${siteConfig.url}${project.image.src}`,
       creator: { "@id": `${siteConfig.url}/#person` },
       keywords: project.technologies.join(", "),
       ...(copy.year ? { dateCreated: copy.year } : {}),
