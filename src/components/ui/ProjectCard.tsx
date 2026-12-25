@@ -7,27 +7,44 @@ import type { ProjectEntry } from "@/data/projects";
 import { useTranslation } from "@/i18n/LocaleProvider";
 import { cn } from "@/lib/cn";
 import { projectImageTransition } from "@/lib/viewTransition";
+import type { ProjectImage } from "@/types";
 
 interface ProjectCardProps {
   readonly project: ProjectEntry;
 }
 
+const FRAME_ASPECT = 16 / 10;
+
+/**
+ * A screenshot wider than the frame is laid out wider than the card and cropped
+ * at the sides, so it needs a file that wide. Sizing it to the card upscales it.
+ */
+function coverSizes({ width, height }: ProjectImage): string {
+  const overflow = Math.max(1, width / height / FRAME_ASPECT);
+  return [
+    `(min-width: 1001px) ${Math.ceil(360 * overflow)}px`,
+    `(min-width: 681px) ${Math.ceil(50 * overflow)}vw`,
+    `${Math.ceil(100 * overflow)}vw`,
+  ].join(", ");
+}
+
+/** Hover is read from the parent `group`, which stays put while the card lifts. */
 export function ProjectCard({ project }: ProjectCardProps) {
   const t = useTranslation();
   const copy = t.content.projects[project.id];
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden bg-panel shadow-card transition-[transform,box-shadow] duration-[250ms] ease-settle hover:-translate-y-1 hover:shadow-card-lift active:translate-y-0 active:shadow-tile">
+    <article className="relative flex h-full flex-col overflow-hidden bg-panel shadow-card transition-[transform,box-shadow] duration-[250ms] ease-settle will-change-transform group-hover:-translate-y-1 group-hover:shadow-card-lift group-active:translate-y-0 group-active:shadow-tile">
       <div
-        style={projectImageTransition(project.id)}
+        style={projectImageTransition(project, "thumbnail")}
         className="relative aspect-[16/10] overflow-hidden"
       >
         <ImageWithFallback
           src={project.image.src}
           alt={t.meta.interfaceAlt(project.name)}
-          sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw"
+          sizes={coverSizes(project.image)}
           className={cn(
-            "transition-transform duration-500 ease-settle group-hover:scale-[1.035]",
+            "transition-transform duration-500 will-change-transform ease-settle group-hover:scale-[1.035]",
             project.cropFrom === "top" && "object-top",
           )}
         />
@@ -58,7 +75,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           className="mt-[1.375rem] flex items-center justify-between border-t border-line-soft pt-4 font-semibold"
         >
           {t.projects.viewProject}
-          <ArrowDisc className="group-hover:bg-orange group-hover:text-ink" />
+          <ArrowDisc className="group-hover:bg-orange group-hover:text-white" />
         </div>
       </div>
     </article>

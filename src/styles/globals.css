@@ -21,7 +21,7 @@
   }
 
   ::selection {
-    @apply bg-orange text-ink;
+    @apply bg-orange text-white;
   }
 }
 
@@ -38,7 +38,7 @@
   }
 
   .key-on {
-    @apply bg-orange;
+    @apply bg-orange text-white;
     box-shadow:
       0 1px 2px rgba(28, 28, 26, 0.28),
       inset 0 1px 0 rgba(255, 255, 255, 0.55);
@@ -231,6 +231,28 @@
 ::view-transition-group(*) {
   animation-duration: 420ms;
   animation-timing-function: theme("transitionTimingFunction.settle");
+}
+
+/* The new page names the class: opening a project lands on `full`, going back
+   lands on `thumbnail`. The cropped side is contained and the whole side
+   covers, which keeps both at one scale instead of showing a double image. */
+::view-transition-old(*.project-full),
+::view-transition-new(*.project-thumbnail) {
+  height: 100%;
+  object-fit: contain;
+  overflow: clip;
+}
+
+::view-transition-old(*.project-thumbnail),
+::view-transition-new(*.project-full) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+::view-transition-old(*.project-crop-top),
+::view-transition-new(*.project-crop-top) {
+  object-position: top;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -22,10 +22,10 @@ export function About() {
       <div className="grid grid-cols-1 items-start gap-x-[4.5rem] gap-y-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div data-reveal-step className="overflow-clip rounded-frame">
           <Image
-            src="/images/portrait.jpg"
+            src="/images/profile-portrait.webp"
             alt={t.meta.portraitAlt(siteConfig.name)}
-            width={752}
-            height={752}
+            width={864}
+            height={864}
             sizes="(min-width: 861px) 440px, 100vw"
             data-drift
             className="h-auto w-full"

@@ -18,7 +18,7 @@ export function MoreLink({ href, label }: MoreLinkProps) {
     >
       {label}
       <span className="sr-only">{t.a11y.opensInNewTab}</span>
-      <ArrowDisc className="group-hover:bg-orange group-hover:text-ink" />
+      <ArrowDisc className="group-hover:bg-orange group-hover:text-white" />
     </a>
   );
 }

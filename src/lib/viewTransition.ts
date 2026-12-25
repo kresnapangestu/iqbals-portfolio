@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
 
+import type { ProjectEntry } from "@/data/projects";
+import { cn } from "@/lib/cn";
+
 /**
  * Names an element for the View Transitions API.
  *
@@ -11,7 +14,21 @@ export function viewTransitionName(name: string): CSSProperties {
   return { viewTransitionName: name } as CSSProperties;
 }
 
-/** The shared name for a project's image on the card and on its detail page. */
-export function projectImageTransition(projectId: string): CSSProperties {
-  return viewTransitionName(`project-image-${projectId}`);
+/**
+ * Pairs a project's card thumbnail with its detail image.
+ *
+ * The class tells the stylesheet which side is the cropped one, so both
+ * pictures can be held at the same scale while they cross-fade.
+ */
+export function projectImageTransition(
+  { id, cropFrom }: Pick<ProjectEntry, "id" | "cropFrom">,
+  role: "thumbnail" | "full",
+): CSSProperties {
+  return {
+    ...viewTransitionName(`project-image-${id}`),
+    viewTransitionClass: cn(
+      `project-${role}`,
+      cropFrom === "top" && "project-crop-top",
+    ),
+  } as CSSProperties;
 }

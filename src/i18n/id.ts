@@ -171,6 +171,7 @@ export const id: Dictionary = {
           "Menerapkan Atomic Design dan arsitektur modular, meningkatkan penggunaan ulang komponen dan memangkas waktu pengembangan sekitar 30%.",
           "Menjaga aplikasi pelaporan dan analitik React lawas tetap berjalan tanpa gangguan selama proses modernisasi.",
           "Merancang dan mengembangkan Artemis, ruang kerja grafik bertenaga AI yang sepenuhnya disesuaikan untuk tim internal, dengan alat visualisasi khusus, integrasi model AI kustom, dan pengelolaan model yang di-hosting di server.",
+          "Bertanggung jawab atas perilisan dan pemeliharaan berkelanjutan 4 dari 6 dashboard yang terpasang di Network Operations Center (NOC) milik pelanggan.",
         ],
       },
       stara: {

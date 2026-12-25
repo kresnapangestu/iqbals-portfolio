@@ -184,6 +184,7 @@ export const en = {
           "Applied Atomic Design and a modular architecture, raising component reuse and cutting development time by roughly 30%.",
           "Kept legacy React reporting and analytics applications running with zero disruption throughout the modernization.",
           "Designed and developed a fully customized, AI-powered chart workspace for internal teams called Artemis, featuring tailored visualization tools, custom AI model integration, and server-hosted model management.",
+          "Responsible for the delivery and ongoing maintenance of 4 out of 6 dashboards deployed in the customer’s Network Operations Center (NOC).",
         ],
       },
       stara: {

@@ -32,7 +32,7 @@ export function Projects() {
       ) : (
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {highlights.map((project) => (
-            <li key={project.id} data-reveal-step>
+            <li key={project.id} data-reveal-step className="group">
               <ProjectCard project={project} />
             </li>
           ))}

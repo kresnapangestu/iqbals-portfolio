@@ -220,7 +220,7 @@ export default function ProjectDetailPage({
                           onClick={() => setLightboxIndex(index)}
                           style={{
                             aspectRatio: `${image.width} / ${image.height}`,
-                            ...(index === 0 && projectImageTransition(project.id)),
+                            ...(index === 0 && projectImageTransition(project, "full")),
                           }}
                           className="relative cursor-zoom-in overflow-hidden rounded-frame"
                         >
